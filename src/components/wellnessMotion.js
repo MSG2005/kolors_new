@@ -1,20 +1,23 @@
+import { gsap, ScrollTrigger } from '../motion';
+
 export function mountWellnessMotion(root, onLayoutChange){
 'use strict';
 const stage=root.querySelector('.klw-stage'),pin=root.querySelector('.klw-pin'),strip=root.querySelector('.klw-strip'),viewport=root.querySelector('.klw-viewport');
 const cards=[...strip.querySelectorAll('.klw-value')],fill=root.querySelector('.klw-fill'),count=root.querySelector('.klw-count'),prev=root.querySelector('.klw-prev'),next=root.querySelector('.klw-next'),replay=root.querySelector('.klw-replay');
-const desktop=matchMedia('(min-width:901px) and (min-height:590px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const desktop=matchMedia('(min-width:901px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const ease='cubic-bezier(.22,1,.36,1)';
+const ease='power3.out';
 let gesture=null;
-let disposed=false, travel=0,distance=0,shown=0,target=0,active=0,raf=0,stops=[],resizeTimer=0,ready=false;
+let disposed=false, travel=0,distance=0,shown=0,active=0,raf=0,stops=[],resizeTimer=0,ready=false;
 const hint=root.querySelector('.klw-navhint');
+let stripTween=null, scrollTrigger=null, lastLayout="";
 const animations=new Map();
 const original=new Map();
 for(const c of cards) for(const el of c.querySelectorAll('h3,.klw-copy>p'))original.set(el,el.textContent);
 function animate(el,frames,options,card){
- const a=el.animate(frames,{fill:'both',easing:ease,...options});
+ const a=gsap.fromTo(el,frames[0],{...frames[1],duration:options.duration/1000,delay:(options.delay||0)/1000,ease,immediateRender:true,overwrite:false});
  if(!animations.has(card))animations.set(card,[]);
- animations.get(card).push(a);return a;
+ animations.get(card).push({a,el});return a;
 }
 // Measure real rendered lines at the current card width, then give each line its own clipping mask.
 function splitLines(el){
@@ -25,21 +28,14 @@ function splitLines(el){
  nodes.forEach((node,i)=>{const top=node.getBoundingClientRect().top;if(lastTop===null||Math.abs(top-lastTop)>3){lines.push([]);lastTop=top;}lines[lines.length-1].push(words[i]);});
  el.textContent='';for(const line of lines){const mask=document.createElement('span'),inner=document.createElement('span');mask.className='klw-motion-line';mask.setAttribute('aria-hidden','true');inner.textContent=line.join(' ');mask.append(inner);el.append(mask);}
 }
-function clearAnimations(c){for(const a of animations.get(c)||[])a.cancel();animations.delete(c);}
+function clearAnimations(c){for(const {a,el} of animations.get(c)||[]){a.kill();gsap.set(el,{clearProps:'opacity,transform,clipPath'});}animations.delete(c);}
 function reveal(c,delay=0){
  if(c.classList.contains('klw-seen'))return;
  if(reduce.matches){c.classList.add('klw-seen');return;}
  // Set all starting keyframes synchronously; only then expose the card.
- const photo=c.querySelector('.klw-photo'),img=photo.querySelector('img'),meta=c.querySelector('.klw-meta'),details=c.querySelector('.klw-details');
+ const photo=c.querySelector('.klw-photo'),meta=c.querySelector('.klw-meta'),details=c.querySelector('.klw-details');
  animate(c,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0px)'}],{duration:650,delay},c);
  animate(photo,[{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)'}],{duration:1050,delay:delay+65},c);
- animate(img, [
-  { transform: 'scale(.94)' },
-  { transform: 'scale(1)' }
-], {
-  duration: 1450,
-  delay: delay + 65
-}, c);
  animate(meta,[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'translateY(0px)'}],{duration:650,delay:delay+160},c);
  let i=0;
  for(const line of c.querySelectorAll('.klw-motion-line>span'))animate(line,[{transform:'translateY(110%)',opacity:0},{transform:'translateY(0%)',opacity:1}],{duration:760,delay:delay+235+Math.min(i++,10)*65},c);
@@ -51,7 +47,6 @@ function measure(){
  const first=cards[0].offsetLeft,last=cards[cards.length-1].offsetLeft;
  if(isPinned()){
   travel=Math.max(0,strip.scrollWidth-viewport.clientWidth);distance=travel*1.42;
-  stage.style.height=(pin.offsetHeight+distance)+'px';
   stops=cards.map(c=>travel*(c.offsetLeft-first)/Math.max(1,last-first));
  }else{
   travel=Math.max(0,viewport.scrollWidth-viewport.clientWidth);distance=0;
@@ -67,37 +62,52 @@ function updateCards(position){
  const vr=viewport.getBoundingClientRect();let entering=0;
  for(const c of cards){
   const r=c.getBoundingClientRect();const overlap=Math.min(r.right,vr.right)-Math.max(r.left,vr.left);
-  if(vr.top<window.innerHeight-35 && vr.bottom>35 && overlap>Math.min(90,r.width*.22)&&!c.classList.contains('klw-seen'))reveal(c,entering++*120);
-  const center=(r.left+r.width/2)-(vr.left+vr.width/2);
-  c.style.setProperty('--drift',reduce.matches?'0px':`${clamp(center*.065,-23,23)}px`);
+  if(r.top<window.innerHeight-25 && r.bottom>25 && overlap>Math.min(90,r.width*.22)&&!c.classList.contains('klw-seen'))reveal(c,entering++*120);
+
  }
 }
-function draw(force=false){
+function draw(){
  if(disposed||!ready)return;
- if(!isPinned()){target=shown=viewport.scrollLeft;updateCards(shown);return;}
- target=travel*clamp(-stage.getBoundingClientRect().top/Math.max(1,distance),0,1);
- const diff=target-shown;
- shown=force||Math.abs(diff)<.25?target:shown+diff*.14;
- strip.style.transform=`translate3d(${-shown}px,0,0)`;
+ shown=isPinned()?Math.max(0,-Number(gsap.getProperty(strip,'x')||0)):viewport.scrollLeft;
  updateCards(shown);
 }
-function tick(){raf=0;draw();if(isPinned()&&Math.abs(target-shown)>.25)schedule();}
+function tick(){raf=0;draw();}
 function schedule(){if(!disposed&&!raf)raf=requestAnimationFrame(tick);}
-function setup(){
+function stopPin(){
+ scrollTrigger?.kill(true);scrollTrigger=null;
+ stripTween?.kill();stripTween=null;
+ gsap.set(strip,{clearProps:'transform'});
+ stage.style.height='';
+}
+function setup(force=false){
  if(disposed)return;
- cancelDrag();
- ready=false;
+ const probe=document.createElement('div');
+ probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0';
+ document.body.appendChild(probe);
+ const stableHeight=Math.round(probe.getBoundingClientRect().height||window.innerHeight);
+ probe.remove();
+ const navHeight=document.getElementById('navbar')?.offsetHeight||0;
+ const signature=[window.innerWidth,stableHeight,navHeight,reduce.matches].join(':');
+ if(!force&&signature===lastLayout)return;
+ lastLayout=signature;
+ const oldProgress=scrollTrigger?.isActive?scrollTrigger.progress:null;
  const oldActive=active;
+ const rect=pin.getBoundingClientRect();
+ const wasCarouselVisible=!isPinned()&&oldActive>0&&rect.top<window.innerHeight&&rect.bottom>navHeight;
+ cancelDrag();ready=false;
+ stopPin();
+ root.style.setProperty('--klw-nav-height',`${navHeight}px`);
+ root.classList.remove('klw-compact');
  root.classList.toggle('klw-pinned',desktop.matches&&!reduce.matches);
- stage.style.height='';strip.style.transform='';viewport.scrollLeft=0;
- // Rebuild text masks only at the final layout width. Restore original copy first.
+ viewport.scrollLeft=0;
  for(const c of cards){clearAnimations(c);c.style.removeProperty('--drift');}
  for(const [el,text] of original){el.textContent=text;el.removeAttribute('aria-label');}
- if(isPinned()&&strip.offsetHeight>viewport.clientHeight-4)root.classList.remove('klw-pinned');
+ // Fit the desktop stage to the actual CSS viewport, not a fixed height breakpoint.
+ if(isPinned()&&strip.offsetHeight>viewport.clientHeight-4)root.classList.add('klw-compact');
+ if(isPinned()&&strip.offsetHeight>viewport.clientHeight-4)root.classList.remove('klw-pinned','klw-compact');
  if(!reduce.matches)for(const [el] of original)splitLines(el);
- // A second fit check covers changed wrapping and custom fonts.
  if(isPinned()&&strip.offsetHeight>viewport.clientHeight-4){
-  root.classList.remove('klw-pinned');
+  root.classList.remove('klw-pinned','klw-compact');
   for(const [el,text] of original){el.textContent=text;el.removeAttribute('aria-label');if(!reduce.matches)splitLines(el);}
  }
  root.classList.toggle('klw-motion-ready',!reduce.matches);
@@ -105,12 +115,25 @@ function setup(){
  if(hint)hint.textContent=isPinned()?'Scroll to explore':'Swipe or use arrows';
  replay.hidden=reduce.matches;
  measure();
- if(!isPinned())viewport.scrollLeft=stops[oldActive]||0;
+ if(isPinned()&&travel<1){root.classList.remove('klw-pinned','klw-compact');measure();}
  ready=true;
- draw(true);
- // The sticky spacer changes the position of sections below it.
- // Refresh the existing GSAP ScrollTriggers after this layout change.
- onLayoutChange?.();
+ if(isPinned()){
+  // Real GSAP ScrollTrigger pin and scrub; pin spacing participates in page layout.
+  stripTween=gsap.fromTo(strip,{x:0},{x:-travel,ease:'none',paused:true,onUpdate:draw});
+  scrollTrigger=ScrollTrigger.create({trigger:stage,pin:pin,pinSpacing:true,
+   start:()=>`top ${navHeight}px`,end:()=>`+=${Math.max(1,distance)}`,
+   animation:stripTween,scrub:.45,anticipatePin:1,refreshPriority:5,
+   onUpdate:schedule,onRefresh:schedule});
+ }else{
+  viewport.scrollTo({left:stops[oldActive]||0,behavior:'instant'});
+ }
+ draw();schedule();onLayoutChange?.();
+ // Preserve the position while zooming within the active section.
+ if(scrollTrigger&&(oldProgress!==null||wasCarouselVisible)){
+  const progress=oldProgress??(stops[oldActive]/Math.max(1,travel));
+  window.scrollTo({top:scrollTrigger.start+(scrollTrigger.end-scrollTrigger.start)*progress,behavior:'instant'});
+  ScrollTrigger.update();scrollTrigger.getTween()?.progress(1);draw();
+ }
 }
 // Direct finger/mouse drag in carousel mode. Keep native vertical page scroll.
 function cancelDrag(){
@@ -151,19 +174,20 @@ function move(step){
  if(!ready)return;
  const i=clamp(active+step,0,cards.length-1);
  if(isPinned()){
-  const top=window.scrollY+stage.getBoundingClientRect().top;
-  window.scrollTo({top:top+distance*(stops[i]/Math.max(1,travel)),behavior:'smooth'});
+  if(scrollTrigger)window.scrollTo({top:scrollTrigger.start+(scrollTrigger.end-scrollTrigger.start)*(stops[i]/Math.max(1,travel)),behavior:'smooth'});
  }else viewport.scrollTo({left:stops[i],behavior:reduce.matches?'instant':'smooth'});
 }
 function reset(){
  if(disposed||!ready||reduce.matches)return;
  for(const c of cards){clearAnimations(c);c.classList.remove('klw-seen');}
  if(isPinned()){
-  target=shown=0;window.scrollTo({top:window.scrollY+stage.getBoundingClientRect().top,behavior:'instant'});strip.style.transform='translate3d(0,0,0)';
+  if(scrollTrigger){window.scrollTo({top:scrollTrigger.start,behavior:'instant'});ScrollTrigger.update();scrollTrigger.getTween()?.progress(1);}
  }else viewport.scrollTo({left:0,behavior:'instant'});
- draw(true);schedule();
+ draw();schedule();
 }
-const onPrev=()=>move(-1),onNext=()=>move(1),onResize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(setup,130);};
+const onPrev=()=>move(-1),onNext=()=>move(1),onResize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(setup,180);};
+// Browser zoom changes the layout viewport; pinch zoom should not rebuild the layout.
+const onVisualResize=()=>{if(Math.abs((window.visualViewport?.scale||1)-1)<.01)onResize();};
 const onKey=e=>{if(isPinned())return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}};
 prev.addEventListener('click',onPrev);next.addEventListener('click',onNext);replay.addEventListener('click',reset);
 viewport.classList.add('klw-touch-ready');
@@ -173,10 +197,12 @@ window.addEventListener('pointerup',onPointerUp);window.addEventListener('pointe
 viewport.addEventListener('dragstart',onDragStart);
 viewport.addEventListener('scroll',schedule,{passive:true});viewport.addEventListener('keydown',onKey);
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',onResize,{passive:true});desktop.addEventListener('change',onResize);reduce.addEventListener('change',onResize);
+window.visualViewport?.addEventListener('resize',onVisualResize);
 setup();
-if(document.fonts)document.fonts.ready.then(()=>{if(!disposed)onResize();});
+if(document.fonts)document.fonts.ready.then(()=>{if(!disposed){clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>setup(true),180);}});
 return ()=>{
- disposed=true;ready=false;cancelAnimationFrame(raf);clearTimeout(resizeTimer);
+ disposed=true;ready=false;cancelAnimationFrame(raf);clearTimeout(resizeTimer);stopPin();
+ window.visualViewport?.removeEventListener('resize',onVisualResize);
  prev.removeEventListener('click',onPrev);next.removeEventListener('click',onNext);replay.removeEventListener('click',reset);
  cancelDrag();viewport.classList.remove('klw-touch-ready');
  viewport.removeEventListener('pointerdown',onPointerDown);viewport.removeEventListener('pointermove',onPointerMove);
@@ -186,6 +212,6 @@ return ()=>{
  window.removeEventListener('scroll',schedule);window.removeEventListener('resize',onResize);desktop.removeEventListener('change',onResize);reduce.removeEventListener('change',onResize);
  for(const c of cards){clearAnimations(c);c.classList.remove('klw-seen');c.style.removeProperty('--drift');}
  for(const [el,text] of original){el.textContent=text;el.removeAttribute('aria-label');}
- root.classList.remove('klw-pinned','klw-motion-ready');stage.style.height='';strip.style.transform='';viewport.scrollLeft=0;replay.hidden=false;
+ root.classList.remove('klw-pinned','klw-motion-ready','klw-compact');root.style.removeProperty('--klw-nav-height');stage.style.height='';strip.style.transform='';viewport.scrollLeft=0;replay.hidden=false;
 };
 }

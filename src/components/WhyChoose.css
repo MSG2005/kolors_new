@@ -3,8 +3,8 @@
 /* Scoped to Why Kolors Luxe. All five cards share one geometry. */
 .klw-luxe {
   --brown:#704c2e; --ink:#49301f; --muted:#806a58; --line:#d9c8b9;
-  --gutter:clamp(22px,5vw,86px); --card-width:clamp(350px,34vw,460px);
-  --photo-height:260px; --photo-padding:10px;
+  --gutter:clamp(22px,5vw,86px); --card-width: clamp(350px, 34vw, 460px);
+  --photo-height:clamp(220px,min(18vw,32svh),max(280px,19vw)); --photo-padding:0px;
   position:relative; width:100%; min-width:0;
   background:linear-gradient(135deg,#f5f0e9,#fbfaf9 55%,#f8f2e9);
   color:#604c3b; font-family:"DM Sans",Arial,sans-serif; line-height:1.5;
@@ -22,7 +22,7 @@
 .klw-luxe .klw-strip {display:flex; align-items:stretch; gap:clamp(16px,2vw,32px); padding:4px var(--gutter) 10px; width:100%;}
 .klw-luxe .klw-value {flex:0 0 100%; width:100%; min-width:0; height:auto; align-self:stretch; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fbfaf9; box-shadow:0 7px 24px #704c2e0a; scroll-snap-align:center;}
 .klw-luxe .klw-value.klw-feature {background:#704c2e;color:#fff;}
-/* Image frame: full image, no cropping or distortion. */
+/* Edge-to-edge photo frame; preserves the existing cover fit. */
 #why.klw-luxe .klw-photo {
   width: 100%;
   height: var(--photo-height);
@@ -37,7 +37,7 @@
   padding: var(--photo-padding);
 }
 
-/* Image fitting: preserve proportions and prevent animation clipping. */
+/* Preserve proportions and prevent animation displacement. */
 #why.klw-luxe .klw-photo img {
   display: block;
   width: 100%;
@@ -46,7 +46,7 @@
   max-height: 100%;
   min-width: 0;
   margin: 0;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
   transform: none !important;
   translate: none !important;
@@ -85,8 +85,8 @@
 .klw-luxe.klw-motion-ready .klw-value.klw-seen .klw-copy {visibility:visible;}
 .klw-luxe .klw-motion-line {display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;white-space:normal;}
 .klw-luxe .klw-motion-line>span {display:block;will-change:transform,opacity;}
-/* Desktop: retain original scroll-driven strip and sticky stage. */
-.klw-luxe.klw-pinned .klw-pin {position:sticky;top:0;height:100svh;min-height:0;gap:clamp(8px,2vh,22px);padding:clamp(12px,3vh,32px) 0 16px;}
+/* Desktop: GSAP ScrollTrigger owns the pin and horizontal transform. */
+.klw-luxe.klw-pinned .klw-pin {position:relative;top:auto;height:calc(100svh - var(--klw-nav-height,0px));min-height:0;gap:clamp(8px,2vh,22px);padding:clamp(12px,3vh,32px) 0 16px;}
 .klw-luxe.klw-pinned .klw-viewport {flex:1;display:flex;align-items:flex-start;min-height:0;width:100%;max-width:none;overflow:hidden;scroll-snap-type:none;padding-top:6px;}
 .klw-luxe.klw-pinned .klw-strip {flex:none;width:max-content;will-change:transform;}
 .klw-luxe.klw-pinned .klw-value {flex:0 0 var(--card-width);width:var(--card-width);scroll-snap-align:none;}
@@ -101,7 +101,7 @@
   .klw-luxe.klw-pinned .klw-pin {gap:10px;}
 }
 @media (max-width:900px) {
-  .klw-luxe {--gutter:clamp(16px,5vw,30px);--photo-height:220px;--photo-padding:8px;}
+  .klw-luxe {--gutter:clamp(16px,5vw,30px);--photo-height:clamp(180px,45vw,300px);--photo-padding:0px;}
   .klw-luxe .klw-pin {padding:38px 0 30px;gap:18px;}
   .klw-luxe .klw-head h2 {font-size:clamp(30px,6vw,40px);}
   .klw-luxe .klw-copy {padding:18px 20px 22px;}
@@ -139,51 +139,26 @@
   flex: 0 0 max(0px, calc(var(--gutter) - clamp(16px,2vw,32px)));
   pointer-events: none;
 }
-/* Full-width image frame without empty spaces */
-#why.klw-luxe .klw-photo {
-  width: 100%;
-  height: 280px;
-  min-height: 280px;
-  flex: 0 0 280px;
 
-  position: relative;
-  overflow: hidden;
-
-  padding: 0 !important;
-  margin: 0;
-  background: transparent;
+/* Responsive motion stage. Keep the existing image fit and equal card heights. */
+#why.klw-luxe.klw-pinned .klw-pin { min-height:0; }
+#why.klw-luxe.klw-pinned .klw-viewport { flex:1 1 0; }
+#why.klw-luxe.klw-pinned .klw-strip { align-items:stretch; }
+#why.klw-luxe.klw-compact {
+  --card-width: clamp(350px, 34vw, 460px);
+  --photo-height: clamp(90px, 19svh, 190px);
 }
-
-/* Fill the entire image frame */
-#why.klw-luxe .klw-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-
-  object-fit: cover !important;
-  object-position: center center;
-
-  padding: 0;
-  margin: 0;
-
-  transform: none !important;
-  translate: none !important;
-  scale: none !important;
-}
-
-/* Remove previous background effects */
-#why.klw-luxe .klw-photo::before {
-  display: none;
-}
-
-/* Mobile and tablet */
-@media (max-width: 900px) {
-  #why.klw-luxe .klw-photo {
-    height: 240px;
-    min-height: 240px;
-    flex-basis: 240px;
-    padding: 0 !important;
+#why.klw-luxe.klw-compact .klw-pin { padding:6px 0 8px; gap:6px; }
+#why.klw-luxe.klw-compact .klw-head h2 { font-size:clamp(27px,3vw,38px); margin-bottom:3px; }
+#why.klw-luxe.klw-compact .klw-copy { padding:10px 16px 12px; }
+#why.klw-luxe.klw-compact .klw-value h3 { font-size:clamp(20px,1.8vw,25px); margin-bottom:7px; }
+#why.klw-luxe.klw-compact .klw-value p { font-size:13px; line-height:1.4; }
+#why.klw-luxe.klw-compact .klw-meta { margin-bottom:6px; }
+@media (min-width: 901px) {
+  #why.klw-luxe:not(.klw-pinned) .klw-viewport {
+    width: min(
+      100%,
+      calc(var(--card-width) + 2 * var(--gutter))
+    );
   }
 }
