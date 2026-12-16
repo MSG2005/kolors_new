@@ -1,0 +1,110 @@
+/* Isolated FAQ styles: no global stylesheet changes required. */
+#faq.luxe-faq {
+  --lf-ink: #49301F;
+  --lf-body: #604C3B;
+  --lf-bronze: #704C2E;
+  --lf-border: #D9C8B9;
+  position: relative;
+  background: linear-gradient(155deg, #FBFAF9 0%, #FBFAF9 65%, #F5F0E9 100%);
+  color: var(--lf-ink);
+  padding: clamp(42px, 5vw, 72px) 0;
+  scroll-margin-top: 85px;
+  min-width: 0;
+}
+#faq.luxe-faq *, #faq.luxe-faq *::before, #faq.luxe-faq *::after { box-sizing: border-box; }
+#faq .lf-wrap { width: min(88%, 1280px); margin-inline: auto; }
+#faq .lf-header { text-align: center; margin: 0 auto 28px; }
+#faq .lf-eyebrow { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--lf-bronze); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .15em; }
+#faq .lf-eyebrow::before, #faq .lf-eyebrow::after { content: ''; width: clamp(22px, 6vw, 100px); height: 1px; background: #9D795F; }
+#faq .lf-header h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.14; letter-spacing: -.02em; color: var(--lf-ink); margin: 16px 0 12px; }
+#faq .lf-header h2 em { color: var(--lf-bronze); }
+#faq .lf-header p, #faq .lf-help p, #faq .lf-answer p { font-family: 'DM Sans', Arial, sans-serif; color: var(--lf-body); font-size: 16px; line-height: 1.55; }
+#faq .lf-header p { margin: 0; }
+#faq .lf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; }
+#faq .lf-tabs button, #faq .lf-more, #faq .lf-question { font-family: inherit; cursor: pointer; }
+#faq .lf-tabs button { font-size: 13px; line-height: 1.3; min-height: 44px; padding: 10px 15px; border: 1px solid var(--lf-border); border-radius: 999px; color: var(--lf-ink); background: transparent; white-space: nowrap; }
+#faq .lf-tabs button[aria-selected='true'] { background: var(--lf-bronze); color: #FFF4DF; border-color: var(--lf-bronze); }
+#faq .lf-tabs button:hover:not([aria-selected='true']) { background: #F5F0E9; }
+#faq .lf-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.85fr); gap: clamp(18px, 2.2vw, 28px); align-items: start; }
+#faq .lf-help { min-width: 0; border-radius: 16px; overflow: hidden; background: #F5F0E9; }
+#faq .lf-help img { width: 100%; height: auto; aspect-ratio: 1.46; object-fit: cover; display: block; }
+#faq .lf-help-copy { padding: clamp(18px, 2.2vw, 30px); }
+#faq .lf-help h3 { font: 400 clamp(24px, 2.3vw, 32px)/1.2 'Playfair Display', Georgia, serif; color: var(--lf-ink); margin: 0; }
+#faq .lf-help p { margin: 12px 0 20px; }
+#faq .lf-contact, #faq .lf-more { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 46px; padding: 10px 24px; font: 600 14px/1.4 'DM Sans', Arial, sans-serif; border: 1px solid var(--lf-bronze); border-radius: 999px; text-decoration: none; transition: background-color .2s, color .2s; }
+#faq .lf-contact { background: var(--lf-bronze); color: #FFF4DF; max-width: 100%; }
+#faq .lf-contact:hover { background: var(--lf-ink); color: #FFF4DF; }
+#faq .lf-contact svg, #faq .lf-more svg, #faq .lf-chevron { flex: 0 0 20px; width: 20px; height: 20px; }
+#faq .lf-panel { min-width: 0; }
+#faq .lf-list { display: grid; gap: 8px; }
+#faq .lf-item { border: 1px solid var(--lf-border); border-radius: 13px; background: transparent; overflow: hidden; transition: background-color .2s; }
+#faq .lf-item.is-open { background: #F5F0E9; }
+#faq .lf-item h3 { margin: 0; padding: 0; }
+#faq .lf-question { display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; width: 100%; border: 0; padding: 13px 20px; min-height: 48px; background: transparent; color: var(--lf-ink); font: 500 clamp(16px, 1.45vw, 20px)/1.35 'Playfair Display', Georgia, serif; }
+#faq .lf-question span { min-width: 0; overflow-wrap: anywhere; }
+#faq .lf-chevron { color: var(--lf-bronze); transition: transform .22s ease; }
+#faq .is-open .lf-chevron, #faq .lf-up { transform: rotate(180deg); }
+#faq .lf-answer[hidden] { display: none; }
+#faq .lf-answer { padding: 0 20px 17px; }
+#faq .lf-answer p { margin: 0; }
+#faq .lf-more-wrap { text-align: center; margin-top: 22px; }
+#faq .lf-more { background: transparent; color: var(--lf-bronze); }
+#faq .lf-more:hover { background: var(--lf-bronze); color: #FFF4DF; }
+#faq .lf-source { display: block; width: fit-content; margin: 12px auto 0; font-size: 12px; color: var(--lf-body); text-underline-offset: 3px; }
+#faq button:focus-visible, #faq a:focus-visible { outline: 2px solid var(--lf-bronze); outline-offset: 3px; }
+#faq .lf-question:focus-visible { outline-offset: -4px; }
+@media (max-width: 1000px) {
+  #faq .lf-wrap { width: 92%; }
+  #faq .lf-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 16px; }
+  #faq .lf-tabs button { padding-inline: 12px; }
+}
+@media (max-width: 760px) {
+  #faq .lf-layout { grid-template-columns: minmax(0, 1fr); }
+  #faq .lf-panel { grid-row: 1; }
+  #faq .lf-help { grid-row: 2; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+  #faq .lf-help img { height: 100%; min-height: 160px; aspect-ratio: auto; }
+  #faq .lf-header { margin-bottom: 20px; }
+  #faq .lf-tabs { justify-content: flex-start; gap: 7px; margin-bottom: 20px; }
+  #faq .lf-question { padding: 12px 14px; }
+  #faq .lf-answer { padding: 0 14px 14px; }
+  #faq .lf-header p, #faq .lf-help p, #faq .lf-answer p { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  #faq .lf-eyebrow { font-size: 10px; gap: 8px; }
+  #faq .lf-eyebrow::before, #faq .lf-eyebrow::after { width: 16px; }
+  #faq .lf-help { display: block; }
+  #faq .lf-help img { height: auto; aspect-ratio: 1.65; min-height: 0; }
+  #faq .lf-tabs button { font-size: 12px; padding: 8px 11px; white-space: normal; }
+  #faq .lf-contact { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { #faq.luxe-faq *, #faq.luxe-faq *::before, #faq.luxe-faq *::after { transition: none !important; } }
+
+/* A single scrollable category row on smaller screens. Native touch dragging. */
+@media (max-width:1100px) {
+  #faq.luxe-faq .lf-tabs {
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    align-items:center;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:4px 3px 10px;
+    gap:8px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    scrollbar-color:#D9C8B9 transparent;
+  }
+  #faq.luxe-faq .lf-tabs > button {
+    flex:0 0 auto;
+    width:auto;
+    min-width:max-content;
+    white-space:nowrap;
+    min-height:44px;
+  }
+  #faq.luxe-faq .lf-tabs::-webkit-scrollbar { height:3px; }
+  #faq.luxe-faq .lf-tabs::-webkit-scrollbar-thumb { background:#D9C8B9; border-radius:10px; }
+}
