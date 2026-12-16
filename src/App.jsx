@@ -1,4 +1,4 @@
-import React,{useRef} from 'react';
+import React,{useRef,useState,useCallback} from 'react';
 import {gsap,ScrollTrigger,useGSAP} from './motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -9,4 +9,5 @@ import Stories from './components/Stories';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import WhatsApp from './components/WhatsApp';
-export default function App(){const scope=useRef(null);useGSAP(()=>{const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.from('.bento .tile',{y:24,opacity:0,stagger:.12,duration:.65,scrollTrigger:{trigger:'.bento',start:'top 90%',once:true}});if(scope.current.querySelector('.footer') && scope.current.querySelector('.endcap')) gsap.fromTo('.footer',{'--curve':'90px'},{'--curve':'20px',scrollTrigger:{trigger:'.endcap',start:'top 90%',end:'bottom bottom',scrub:1}})});ScrollTrigger.sort();ScrollTrigger.refresh();return()=>mm.revert()},{scope});return <div ref={scope}><Navbar/><main><Hero/><Treatments/><WhyChoose/><Journey/><Stories/><FAQ/><Footer/></main><WhatsApp/></div>}
+import GooeyPreloader from './components/GooeyPreloader';
+export default function App(){const scope=useRef(null);const [loading,setLoading]=useState(true);const [heroReady,setHeroReady]=useState(false);const onReveal=useCallback(()=>setHeroReady(true),[]);const onComplete=useCallback(()=>setLoading(false),[]);useGSAP(()=>{if(!loading){ScrollTrigger.sort();ScrollTrigger.refresh();}},{scope,dependencies:[loading]});useGSAP(()=>{const mm=gsap.matchMedia();mm.add('(prefers-reduced-motion: no-preference)',()=>{gsap.from('.bento .tile',{y:24,opacity:0,stagger:.12,duration:.65,scrollTrigger:{trigger:'.bento',start:'top 90%',once:true}});if(scope.current.querySelector('.footer') && scope.current.querySelector('.endcap')) gsap.fromTo('.footer',{'--curve':'90px'},{'--curve':'20px',scrollTrigger:{trigger:'.endcap',start:'top 90%',end:'bottom bottom',scrub:1}})});ScrollTrigger.sort();ScrollTrigger.refresh();return()=>mm.revert()},{scope});return <><div ref={scope} inert={loading || undefined}><Navbar/><main><Hero ready={heroReady}/><Treatments/><WhyChoose/><Journey/><Stories/><FAQ/><Footer/></main><WhatsApp/></div>{loading && <GooeyPreloader pageRef={scope} onReveal={onReveal} onComplete={onComplete}/>}</>}

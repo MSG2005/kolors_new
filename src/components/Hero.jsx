@@ -2,10 +2,11 @@ import React, { useRef } from 'react';
 import { gsap, useGSAP } from '../motion';
 import './Hero.css';
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const root = useRef(null);
 
   useGSAP(() => {
+    if (!ready) return;
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
@@ -13,7 +14,7 @@ export default function Hero() {
         .from('.luxe-hero-visual img', { opacity: 0, duration: .9 }, 0.1);
     });
     return () => mm.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [ready], revertOnUpdate: true });
 
   return (
     <section ref={root} id="home" className="hero hero-luxe luxe-hero-redesign" aria-labelledby="luxe-hero-title">
