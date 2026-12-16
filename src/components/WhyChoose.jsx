@@ -243,11 +243,11 @@ export default function WhyChoose() {
           </div>
         </div>
       </div>
-      <div className="klw-closing">
+      {/* <div className="klw-closing">
         <p className="klw-eyebrow">KOLORS LUXE – YOUR INTERNATIONAL WELLNESS VALUE PARTNER</p>
         <h2>Travel with Purpose. Experience Wellness. <em>Return Refreshed.</em></h2>
         <p className="klw-signoff">PERSONALITY. CONFIDENCE. PRESENCE.</p>
-      </div>
+      </div> */}
     </section>
   );
 }

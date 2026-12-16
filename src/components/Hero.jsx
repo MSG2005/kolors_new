@@ -28,7 +28,7 @@ export default function Hero({ ready = true }) {
           <p>Experience precision-driven hair transplantation, advanced aesthetic skin treatments, and doctor-supervised weight loss programs at Kolors Luxe India’s trusted destination for safe, affordable and result-oriented transformation.</p>
           <div className="luxe-hero-actions">
             <a className="luxe-hero-book" href="#contact">Book Your Consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></a>
-            <a className="luxe-hero-watch" href="#stories"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Watch Our Story</a>
+            <a className="luxe-hero-watch" href="#stories"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Client Testimonials</a>
           </div>
         </div>
       </div>

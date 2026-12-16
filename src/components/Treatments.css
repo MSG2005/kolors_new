@@ -1,119 +1,615 @@
-/* Scoped replacement for the old Rising Cards section. */
-#treatments.luxe-arc { --arc-ink:#49301f; --arc-bronze:#6b482f; --arc-muted:#74665d; box-sizing:border-box; background:#f5f1eb; color:var(--arc-ink); padding:clamp(40px,5vw,72px) 0; width:100%; height:auto; min-height:0; position:relative; overflow:hidden; }
-#treatments.luxe-arc *, #treatments.luxe-arc *::before, #treatments.luxe-arc *::after { box-sizing:border-box; }
-#treatments .luxe-arc-inner { width:min(88%,1200px); margin-inline:auto; }
-#treatments .luxe-arc-heading { text-align:center; margin:0 auto 24px; max-width:1000px; }
-#treatments .luxe-arc-eyebrow { display:flex; align-items:center; justify-content:center; gap:14px; color:var(--arc-bronze); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
-#treatments .luxe-arc-eyebrow::before,#treatments .luxe-arc-eyebrow::after { content:""; width:38px; height:1px; background:#b69a88; }
-#treatments .luxe-arc-heading h2 { font:400 clamp(30px,3.4vw,52px)/1.12 Georgia,serif; letter-spacing:-.035em; margin:14px 0 10px; color:var(--arc-ink); }
-#treatments .luxe-arc-heading h2 em { color:var(--arc-bronze); font-weight:400; }
-#treatments .luxe-arc-heading p { font-size:15px; line-height:1.6; color:var(--arc-muted); margin:0 auto; max-width:760px; }
-#treatments .luxe-arc-layout { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); align-items:center; gap:clamp(16px,3vw,48px); }
-#treatments .luxe-arc-information { min-width:0; padding:12px 0; }
-#treatments .luxe-arc-copy { min-height:205px; }
-#treatments .luxe-arc-number { display:block; font:400 48px/1 Georgia,serif; color:var(--arc-bronze); }
-#treatments .luxe-arc-number small { font:400 14px/1 Arial,sans-serif; color:var(--arc-muted); }
-#treatments .luxe-arc-copy h3 { font:400 clamp(27px,3vw,43px)/1.14 Georgia,serif; margin:14px 0 10px; color:var(--arc-ink); }
-#treatments .luxe-arc-copy p { font-size:16px; line-height:1.6; color:var(--arc-muted); margin:0 0 18px; }
-#treatments .luxe-arc-link, #treatments .luxe-arc-outro a { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:44px; padding:10px 18px; border:1px solid var(--arc-bronze); border-radius:6px; color:var(--arc-bronze); background:transparent; font-size:14px; font-weight:600; text-decoration:none; transition:background .2s,color .2s; }
-#treatments .luxe-arc-link:hover,#treatments .luxe-arc-outro a:hover { background:var(--arc-ink); color:white; }
-#treatments .luxe-arc-controls { display:flex; gap:10px; align-items:center; margin-top:20px; }
-#treatments .luxe-arc-controls button { border:1px solid #b69a88; color:var(--arc-bronze); background:transparent; border-radius:50%; width:44px; height:44px; padding:11px; display:grid; place-items:center; cursor:pointer; }
-#treatments .luxe-arc-controls button:hover { background:#e9ded5; }
-#treatments .luxe-arc-controls svg,#treatments .luxe-arc-link svg,#treatments .luxe-arc-outro svg { width:18px; height:18px; flex:none; }
-#treatments .luxe-arc-orbit { position:relative; min-width:0; width:100%; height:clamp(270px,29vw,390px); isolation:isolate; overflow:hidden; }
-#treatments .luxe-arc-track { position:absolute; inset:0; width:100%; height:100%; color:#b69a88; pointer-events:none; }
-#treatments .luxe-arc-photo { position:absolute; top:0; left:0; display:block; width:43%; aspect-ratio:1; padding:0; border:1px solid #dbc8b9; border-radius:50%; overflow:hidden; background:#e9ded5; cursor:pointer; transform-origin:center; }
-#treatments .luxe-arc-photo.photo-0 { transform:translate(66%,40%); z-index:3; }
-#treatments .luxe-arc-photo.photo-1 { transform:translate(150%,22%) scale(.52); opacity:.74; }
-#treatments .luxe-arc-photo.photo-2 { transform:translate(-20%,22%) scale(.52); opacity:.74; }
-#treatments .luxe-arc-photo img { width:100%; height:100%; object-fit:cover; object-position:center 38%; display:block; border-radius:50%; }
-#treatments button:focus-visible,#treatments a:focus-visible { outline:2px solid var(--arc-bronze); outline-offset:3px; }
-#treatments .luxe-arc-outro { text-align:center; margin-top:22px; }
-#treatments .luxe-arc-outro p { font-size:12px; color:var(--arc-muted); margin:12px 0 0; }
-@media(max-width:900px) { #treatments .luxe-arc-layout { grid-template-columns:minmax(0,1fr); gap:8px; } #treatments .luxe-arc-orbit { grid-row:1; height:clamp(235px,48vw,350px); max-width:670px; margin:auto; } #treatments .luxe-arc-information { text-align:center; } #treatments .luxe-arc-copy { min-height:0; } #treatments .luxe-arc-controls { justify-content:center; } #treatments .luxe-arc-number { font-size:38px; } }
-@media(max-width:480px) { #treatments .luxe-arc-inner { width:92%; } #treatments .luxe-arc-heading { margin-bottom:8px; } #treatments .luxe-arc-heading p,#treatments .luxe-arc-copy p { font-size:14px; } #treatments .luxe-arc-orbit { height:230px; } #treatments .luxe-arc-outro { margin-top:20px; } }
-@media(prefers-reduced-motion:reduce) { #treatments .luxe-arc-link,#treatments .luxe-arc-outro a { transition:none; } }
-/* Vertical arc composition — scoped to this section */
-#treatments.luxe-arc { padding:clamp(36px,4vw,60px) 0; }
-#treatments .luxe-arc-inner { width:min(86%,1200px); }
-#treatments .luxe-arc-heading { margin-bottom:18px; }
-#treatments .luxe-arc-layout { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(20px,4vw,60px); }
-#treatments .luxe-arc-information { max-width:510px; padding:12px 0; }
-#treatments .luxe-arc-copy { min-height:0; }
-#treatments .luxe-arc-number { font-size:56px; }
-#treatments .luxe-arc-copy h3 { font-size:clamp(28px,3vw,42px); }
-#treatments .luxe-arc-copy p { font-size:15px; line-height:1.65; margin-bottom:12px; }
-#treatments .luxe-arc-copy ul { list-style:none; padding:0; margin:0 0 22px; display:grid; gap:8px; text-align:left; }
-#treatments .luxe-arc-copy li { position:relative; padding-left:18px; font-size:14px; line-height:1.5; color:var(--arc-ink); }
-#treatments .luxe-arc-copy li::before { content:""; position:absolute; left:0; top:.65em; width:6px; height:6px; border-radius:50%; background:#98725f; }
-#treatments .luxe-arc-controls { gap:10px; margin-top:20px; align-items:center; }
-#treatments .luxe-arc-controls button { display:grid; place-items:center; width:44px; height:44px; flex:0 0 44px; padding:0; border:1px solid #b69a88; outline-offset:3px; }
-#treatments .luxe-arc-controls button:hover { background:#6b482f; color:white; border-color:#6b482f; }
-#treatments .luxe-arc-controls span { color:var(--arc-muted); font-size:12px; margin-left:5px; }
-#treatments .luxe-arc-orbit { height:clamp(360px,36vw,490px); }
-#treatments .luxe-arc-track { color:#b69a88; }
-#treatments .luxe-arc-photo { border:1px solid #dbc8b9; }
-#treatments .luxe-arc-photo.photo-0 { transform:translate(24%,24%); }
-#treatments .luxe-arc-photo.photo-1 { transform:translate(62%,90%) scale(.28); opacity:1; }
-#treatments .luxe-arc-photo.photo-2 { transform:translate(62%,-35%) scale(.28); opacity:1; }
-#treatments .luxe-arc-outro { margin-top:18px; }
-@media(max-width:900px) {
- #treatments .luxe-arc-inner { width:min(90%,680px); }
- #treatments .luxe-arc-layout { grid-template-columns:minmax(0,1fr); gap:8px; }
- #treatments .luxe-arc-orbit { grid-row:1; width:min(100%,500px); height:clamp(290px,60vw,390px); }
- #treatments .luxe-arc-information { width:100%; max-width:540px; margin:auto; text-align:left; }
- #treatments .luxe-arc-controls { justify-content:flex-start; }
- #treatments .luxe-arc-number { font-size:42px; }
-}
-@media(max-width:480px) {
- #treatments .luxe-arc-inner { width:90%; }
- #treatments .luxe-arc-orbit { height:280px; }
- #treatments .luxe-arc-heading h2 { font-size:30px; }
- #treatments .luxe-arc-copy h3 { font-size:30px; }
- #treatments .luxe-arc-copy p { font-size:14px; }
+/* =========================================
+   KOLORS LUXE — TREATMENT SECTION
+========================================= */
+
+#treatments.luxe-arc {
+  --arc-ink: #49301f;
+  --arc-bronze: #704c2e;
+  --arc-muted: #806a58;
+  --arc-line: #b69a88;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  background: #f5f1eb;
+  color: var(--arc-ink);
+
+  padding: clamp(20px, 2.5vw, 36px) 0;
+  overflow: hidden;
 }
 
-/* ScrollTrigger pin: three equal scroll intervals, no wheel interception. */
-#treatments .arc-scroll-label { display:none; }
-#treatments.arc-pinned .arc-scroll-label { display:inline; }
-#treatments.arc-pinned .arc-manual-label { display:none; }
-#treatments .luxe-arc-controls button:disabled { opacity:.38; cursor:default; background:transparent; color:var(--arc-bronze); border-color:#b69a88; }
-@media (min-width:901px) {
-  #treatments.arc-compact { padding:clamp(18px,3vh,42px) 0; }
-  #treatments.arc-compact .luxe-arc-heading { margin-bottom:12px; }
-  #treatments.arc-compact .luxe-arc-orbit { height:clamp(300px,calc(var(--arc-available, 700px) - 240px),490px); }
-  #treatments.arc-compact .luxe-arc-copy h3 { margin:8px 0; }
-  #treatments.arc-compact .luxe-arc-copy ul { margin-bottom:14px; gap:5px; }
-  #treatments.arc-compact .luxe-arc-controls { margin-top:12px; }
-  #treatments.arc-compact .luxe-arc-outro { margin-top:10px; }
-  #treatments.arc-compact .luxe-arc-outro p { margin-top:8px; }
-  #treatments.arc-pinned { min-height:var(--arc-available); display:flex; align-items:center; }
+#treatments.luxe-arc *,
+#treatments.luxe-arc *::before,
+#treatments.luxe-arc *::after {
+  box-sizing: border-box;
 }
 
-/* Mobile/tablet scroll-driven treatment panel. Heading and CTA stay in normal flow. */
-#treatments.luxe-arc .luxe-arc-copy-stack > .luxe-arc-copy[data-active="false"] { display:none; }
-#treatments.luxe-arc .luxe-arc-orbit { touch-action:pan-y pinch-zoom; }
-@media (max-width:900px) {
-  #treatments.luxe-arc .luxe-arc-layout { gap:4px; }
-  #treatments.luxe-arc .luxe-arc-copy-stack { display:grid; grid-template-columns:minmax(0,1fr); }
-  #treatments.luxe-arc .luxe-arc-copy-stack > .luxe-arc-copy { grid-area:1/1; min-width:0; align-self:start; }
-  #treatments.luxe-arc .luxe-arc-copy-stack > .luxe-arc-copy[data-active="false"] { display:block; visibility:hidden; pointer-events:none; }
-  #treatments.luxe-arc .luxe-arc-orbit { height:clamp(150px,29svh,260px); }
-  #treatments.luxe-arc .luxe-arc-information { padding:4px 0 0; }
-  #treatments.luxe-arc .luxe-arc-number { font-size:34px; }
-  #treatments.luxe-arc .luxe-arc-copy h3 { margin:6px 0 8px; font-size:clamp(22px,3.6vw,28px); line-height:1.15; }
-  #treatments.luxe-arc .luxe-arc-copy p { font-size:14px; line-height:1.45; margin-bottom:8px; }
-  #treatments.luxe-arc .luxe-arc-copy ul { gap:4px; margin-bottom:10px; }
-  #treatments.luxe-arc .luxe-arc-copy li { font-size:14px; line-height:1.4; }
-  #treatments.luxe-arc .luxe-arc-copy .arc-precaution { font-size:13px; line-height:1.4; margin-bottom:10px; }
-  #treatments.luxe-arc .luxe-arc-controls { margin-top:10px; }
-  #treatments.luxe-arc.arc-pinned .luxe-arc-layout { background:#f5f1eb; }
-}
-@media (max-width:900px) and (max-height:720px) {
-  #treatments.luxe-arc .luxe-arc-orbit { height:clamp(120px,22svh,170px); }
+/* Main container */
+
+#treatments .luxe-arc-inner {
+  width: min(90%, 1240px);
+  margin-inline: auto;
 }
 
-@media (max-width:900px) and (max-height:680px) {
-  #treatments.luxe-arc .luxe-arc-orbit { height:120px; }
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+#treatments .luxe-arc-heading {
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+#treatments .luxe-arc-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  color: var(--arc-muted);
+
+  font: 500 10px/1.5 Arial, sans-serif;
+
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+
+#treatments .luxe-arc-eyebrow::before,
+#treatments .luxe-arc-eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: var(--arc-line);
+}
+
+#treatments .luxe-arc-heading h2 {
+  font: 400 clamp(28px, 2.75vw, 40px)/1.13 Georgia, serif;
+
+  letter-spacing: -.035em;
+  margin: 10px 0 0;
+  color: var(--arc-ink);
+}
+
+/* =========================================
+   TWO COLUMN LAYOUT
+========================================= */
+
+#treatments .luxe-arc-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, .85fr)
+    minmax(0, 1.15fr);
+
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+#treatments .luxe-arc-information {
+  min-width: 0;
+  padding: 8px 0;
+}
+
+#treatments .luxe-arc-copy-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#treatments .luxe-arc-copy {
+  grid-area: 1/1;
+  align-self: center;
+  min-width: 0;
+}
+
+#treatments .luxe-arc-copy[data-active="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   SINGLE TREATMENT COUNTER
+========================================= */
+
+#treatments .luxe-arc-number {
+  display: flex;
+  align-items: center;
+
+  font: 400 23px/1 Georgia, serif;
+
+  color: var(--arc-bronze);
+}
+
+/* =========================================
+   TREATMENT CONTENT
+========================================= */
+
+#treatments .luxe-arc-copy h3 {
+  font: 400 clamp(28px, 3vw, 44px)/1.06 Georgia, serif;
+
+  letter-spacing: -.045em;
+
+  margin: 10px 0;
+
+  color: var(--arc-bronze);
+
+  text-wrap: balance;
+}
+
+#treatments .luxe-arc-copy p {
+  max-width: 460px;
+
+  font-size: 15px;
+  line-height: 1.55;
+
+  color: #604c3b;
+
+  margin: 0;
+}
+
+/* =========================================
+   SHARED BUTTON ROW
+========================================= */
+
+#treatments .luxe-arc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#treatments .luxe-arc-controls button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#treatments .luxe-arc-controls > .luxe-arc-link,
+#treatments .luxe-arc-controls > .arc-explore {
+  flex: 0 0 auto;
+
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* Remove unwanted navigation arrows */
+
+#treatments .luxe-arc-controls .arc-arrow {
+  display: none !important;
+}
+
+/* =========================================
+   PRIMARY CTA
+========================================= */
+
+#treatments .luxe-arc-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--arc-bronze);
+  border-radius: 6px;
+
+  background: var(--arc-bronze);
+  color: #fff;
+
+  text-decoration: none;
+
+  font: 600 13px/1.3 Arial, sans-serif;
+
+  transition: background .2s ease;
+}
+
+#treatments .luxe-arc-link:hover {
+  background: var(--arc-ink);
+  color: #fff;
+}
+
+/* =========================================
+   SCROLL TO EXPLORE BUTTON
+========================================= */
+
+#treatments .luxe-arc-controls .arc-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  border: 1px solid #d6c1af;
+  border-radius: 30px;
+
+  background: #eee3d8;
+  color: var(--arc-ink);
+
+  font: 600 12px/1.3 Arial, sans-serif;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease;
+}
+
+#treatments .luxe-arc-controls .arc-explore:hover {
+  background: #e4d4c5;
+  border-color: var(--arc-bronze);
+}
+
+/* Button arrows */
+
+#treatments .luxe-arc-controls svg,
+#treatments .luxe-arc-link svg {
+  display: block;
+
+  width: 17px;
+  height: 17px;
+
+  flex: none;
+
+  transform: none;
+}
+
+/* =========================================
+   GSAP ANIMATED UNDERLINE
+========================================= */
+
+#treatments .arc-explore-text {
+  position: relative;
+
+  display: inline-block;
+
+  padding-bottom: 3px;
+}
+
+#treatments .arc-underline {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 1px;
+
+  background: #b69a88;
+
+  overflow: hidden;
+}
+
+#treatments .arc-underline > span {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background: #49301f;
+
+  transform: translateX(-101%);
+}
+
+/* =========================================
+   FULL CIRCULAR ORBIT
+========================================= */
+
+#treatments .luxe-arc-orbit {
+  position: relative;
+
+  min-width: 0;
+  width: 100%;
+
+  height: clamp(290px, 30vw, 420px);
+
+  isolation: isolate;
+
+  touch-action: pan-y pinch-zoom;
+}
+
+#treatments .luxe-arc-track {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--arc-line);
+
+  pointer-events: none;
+
+  overflow: visible;
+}
+
+/* =========================================
+   CIRCULAR PHOTOGRAPHS
+========================================= */
+
+#treatments .luxe-arc-photo {
+  position: absolute;
+
+  display: block;
+
+  top: 0;
+  left: 0;
+
+  width: 55%;
+  aspect-ratio: 1;
+
+  padding: 0;
+
+  border: 1px solid #dac9bb;
+  border-radius: 50%;
+
+  background: #e9ded5;
+
+  box-shadow: 0 5px 17px #704c2e14;
+
+  cursor: pointer;
+
+  transform-origin: center;
+
+  will-change: transform;
+}
+
+#treatments .luxe-arc-photo[aria-pressed="true"] {
+  outline: 1px solid #dbc8b9;
+  outline-offset: 5px;
+}
+
+/* Initial positions before GSAP initialization */
+
+#treatments .luxe-arc-photo.photo-0 {
+  transform: translate(18%, 22%);
+  z-index: 3;
+}
+
+#treatments .luxe-arc-photo.photo-1 {
+  transform: translate(102%, 75%) scale(.32);
+}
+
+#treatments .luxe-arc-photo.photo-2 {
+  transform: translate(102%, -14%) scale(.32);
+}
+
+#treatments .luxe-arc-photo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+#treatments button:focus-visible,
+#treatments a:focus-visible {
+  outline: 2px solid var(--arc-bronze);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   DESKTOP / SHORT LAPTOP VIEWPORTS
+========================================= */
+
+@media (min-width: 901px) {
+
+  #treatments .luxe-arc-orbit {
+    height: min(
+      clamp(290px, 30vw, 420px),
+      max(
+        180px,
+        calc(var(--arc-available, 900px) - 20px)
+      )
+    );
+  }
+
+}
+
+/* =========================================
+   TABLET AND MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+  #treatments .luxe-arc-inner {
+    width: min(92%, 700px);
+  }
+
+  #treatments .luxe-arc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #treatments .luxe-arc-orbit {
+    grid-row: 1;
+
+    width: min(100%, 550px);
+
+    height: clamp(210px, 43vw, 320px);
+
+    margin: auto;
+  }
+
+  #treatments .luxe-arc-information {
+    text-align: center;
+    padding: 4px 0 14px;
+  }
+
+  #treatments .luxe-arc-number {
+    justify-content: center;
+  }
+
+  #treatments .luxe-arc-controls {
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  #treatments .luxe-arc-copy h3 {
+    font-size: clamp(26px, 4.5vw, 36px);
+    margin: 9px 0;
+  }
+
+  #treatments .luxe-arc-copy p {
+    margin: 0 auto;
+
+    font-size: 14px;
+
+    max-width: 480px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+  #treatments.luxe-arc {
+    padding: 24px 0 18px;
+  }
+
+  #treatments .luxe-arc-heading h2 {
+    font-size: 29px;
+  }
+
+  #treatments .luxe-arc-orbit {
+    height: clamp(180px, 55vw, 245px);
+  }
+
+  #treatments .luxe-arc-controls {
+    gap: 8px;
+  }
+
+  #treatments .luxe-arc-controls > .luxe-arc-link,
+  #treatments .luxe-arc-controls > .arc-explore {
+    padding: 10px 11px;
+
+    gap: 6px;
+
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   VERY SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 350px) {
+
+  #treatments .luxe-arc-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #treatments .luxe-arc-controls > .luxe-arc-link,
+  #treatments .luxe-arc-controls > .arc-explore {
+    width: min(100%, 215px);
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #treatments.luxe-arc * {
+    transition: none !important;
+  }
+
+}
+/* =========================================
+   PREMIUM TREATMENT TAGS
+========================================= */
+
+#treatments .luxe-arc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+  margin-top: 18px;
+  max-width: 100%;
+}
+
+#treatments .luxe-arc-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border: 1px solid #D1BDAA;
+  border-radius: 30px;
+
+  background: transparent;
+  color: #704C2E;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  max-width: 100%;
+  text-align: center;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+
+  #treatments .luxe-arc-tags {
+    justify-content: center;
+    gap: 7px;
+    margin: 14px auto 0;
+    max-width: 480px;
+  }
+
+  #treatments .luxe-arc-tag {
+    font-size: 12px;
+    padding: 6px 11px;
+  }
+
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+  #treatments .luxe-arc-tags {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  #treatments .luxe-arc-tag {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
 }

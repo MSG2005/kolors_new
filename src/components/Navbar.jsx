@@ -50,9 +50,9 @@ export default function Navbar() {
         </a>
         <nav id="main-navigation" aria-label="Main navigation" onClick={close}>
           <a href="#home">Home</a>
-          <a href="#packages">Kolors Body Glow</a>
-          <a href="#packages">Kolors Glow Hub</a>
-          <a href="#journey">Kolors Hair Care</a>
+          <a href="#packages">Hair Restoration</a>
+          <a href="#packages">Non-Invasive Weight Loss</a>
+          <a href="#journey">Skin Treatments</a>
           <a href="#why">Travel Information</a>
           <a href="#faq">FAQs</a>
           <a className="btn nav-mobile-book" href="#contact" onClick={close}>Book a Consultation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
