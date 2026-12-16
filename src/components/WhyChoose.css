@@ -1,164 +1,117 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap");
 
-/* Scoped to Why Kolors Luxe. All five cards share one geometry. */
-.klw-luxe {
-  --brown:#704c2e; --ink:#49301f; --muted:#806a58; --line:#d9c8b9;
-  --gutter:clamp(22px,5vw,86px); --card-width: clamp(350px, 34vw, 460px);
-  --photo-height:clamp(220px,min(18vw,32svh),max(280px,19vw)); --photo-padding:0px;
-  position:relative; width:100%; min-width:0;
-  background:linear-gradient(135deg,#f5f0e9,#fbfaf9 55%,#f8f2e9);
-  color:#604c3b; font-family:"DM Sans",Arial,sans-serif; line-height:1.5;
-}
-.klw-luxe *,.klw-luxe *::before,.klw-luxe *::after {box-sizing:border-box;}
-.klw-luxe .klw-stage {position:relative;}
-.klw-luxe .klw-pin {position:relative; width:100%; padding:clamp(24px,4vh,48px) 0 24px; display:flex; flex-direction:column; justify-content:space-between; gap:22px;}
-.klw-luxe .klw-head {text-align:center; padding:0 var(--gutter); max-width:960px; margin:0 auto;}
-.klw-luxe .klw-head h2,.klw-luxe .klw-closing h2 {font:400 clamp(32px,4vw,56px)/1.13 "Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:-.035em;margin:0 0 10px;}
-.klw-luxe .klw-head h2 em,.klw-luxe .klw-closing em {color:var(--brown);font-weight:400;}
-.klw-luxe .klw-intro {font-size:14px;line-height:1.6;color:var(--muted);margin:0;}
-/* Default layout: one card per swipe; works without vertical pinning. */
-.klw-luxe .klw-viewport {width:min(100%,700px); min-width:0; margin-inline:auto; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;}
-.klw-luxe .klw-viewport::-webkit-scrollbar {display:none;}
-.klw-luxe .klw-strip {display:flex; align-items:stretch; gap:clamp(16px,2vw,32px); padding:4px var(--gutter) 10px; width:100%;}
-.klw-luxe .klw-value {flex:0 0 100%; width:100%; min-width:0; height:auto; align-self:stretch; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fbfaf9; box-shadow:0 7px 24px #704c2e0a; scroll-snap-align:center;}
-.klw-luxe .klw-value.klw-feature {background:#704c2e;color:#fff;}
-/* Edge-to-edge photo frame; preserves the existing cover fit. */
-#why.klw-luxe .klw-photo {
-  width: 100%;
-  height: var(--photo-height);
-  min-height: var(--photo-height);
-  flex: 0 0 var(--photo-height);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Why Kolors Luxe — one shared layout for all five wellness values. */
+#why.klw-luxe {
+  --brown: #704c2e;
+  --ink: #49301f;
+  --muted: #806a58;
+  --line: #d9c8b9;
+  --gutter: clamp(20px, 4vw, 64px);
+  --layout-gap: clamp(28px, 4.5vw, 64px);
+  --photo-height: clamp(240px, 26vw, 380px);
   position: relative;
-  overflow: hidden;
-  background: #f2e9df;
-  padding: var(--photo-padding);
+  width: 100%; min-width: 0; max-width: none;
+  margin: 0; padding: 0;
+  background: linear-gradient(135deg, #f5f0e9, #fbfaf9 55%, #f8f2e9);
+  color: #604c3b;
+  font: 400 15px/1.65 "DM Sans", Arial, sans-serif;
 }
+#why.klw-luxe *, #why.klw-luxe *::before, #why.klw-luxe *::after { box-sizing: border-box; }
+#why.klw-luxe .klw-stage { position: relative; width: 100%; min-width: 0; }
+#why.klw-luxe .klw-pin { width: 100%; min-width: 0; height: auto; padding: clamp(24px, 4vh, 44px) 0 24px; display: flex; flex-direction: column; gap: 22px; }
+#why.klw-luxe .klw-head { width: min(100% - 2 * var(--gutter), 960px); text-align: center; margin: 0 auto; }
+#why.klw-luxe .klw-head h2, #why.klw-luxe .klw-closing h2 { font: 400 clamp(32px, 4vw, 56px)/1.13 "Playfair Display", Georgia, serif; color: var(--ink); letter-spacing: -.035em; margin: 0 0 10px; }
+#why.klw-luxe .klw-head h2 em, #why.klw-luxe .klw-closing h2 em { color: var(--brown); font-weight: 400; }
+#why.klw-luxe .klw-intro { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0; }
 
-/* Preserve proportions and prevent animation displacement. */
+/* Default: native swipe carousel, including shorter desktop screens. */
+#why.klw-luxe .klw-viewport {
+  display: block; width: min(calc(100% - 2 * var(--gutter)), 1440px); min-width: 0; max-width: 1440px;
+  margin: 0 auto; padding: 0; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+#why.klw-luxe .klw-viewport::-webkit-scrollbar { display: none; }
+#why.klw-luxe .klw-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; grid-template-rows: auto; align-items: stretch; gap: 0; width: 100%; min-width: 0; padding: 0; margin: 0; }
+#why.klw-luxe .klw-value {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: var(--layout-gap); width: 100%; min-width: 0;
+  height: auto; margin: 0; padding: 14px 0; background: transparent;
+  border: 0; border-radius: 0; box-shadow: none; scroll-snap-align: start;
+}
+#why.klw-luxe .klw-photo {
+  grid-column: 1; grid-row: 1; position: relative; inset: auto;
+  align-self: center; justify-self: stretch; width: 100%; min-width: 0; max-width: 100%;
+  height: var(--photo-height); min-height: 0; margin: 0; padding: 0;
+  overflow: hidden; border: 1px solid var(--line); border-radius: 10px;
+  background: #f2e9df; box-shadow: 0 6px 20px #49301f0f;
+}
 #why.klw-luxe .klw-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  min-width: 0;
-  margin: 0;
-  object-fit: cover;
-  object-position: center center;
-  transform: none !important;
-  translate: none !important;
-  scale: none !important;
+  display: block; position: static; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  margin: 0; padding: 0; object-fit: cover; object-position: center;
+  transform: none !important; translate: none !important; scale: none !important;
+  -webkit-user-drag: none; user-select: none;
 }
+#why.klw-luxe .klw-copy {
+  grid-column: 2; grid-row: 1; position: relative; align-self: center;
+  width: 100%; max-width: 100%; min-width: 0; margin: 0; padding: 0;
+  text-align: left; background: transparent; overflow-wrap: break-word;
+}
+#why.klw-luxe .klw-meta { display: flex; align-items: center; gap: 12px; color: var(--brown); margin: 0 0 12px; }
+#why.klw-luxe .klw-meta span { font: 400 19px/1.2 "Playfair Display", Georgia, serif; }
+#why.klw-luxe .klw-meta i { display: block; width: 35px; height: 1px; flex: none; background: #9d795f; }
+#why.klw-luxe .klw-value h3 { font: 400 clamp(24px, 2.3vw, 34px)/1.23 "Playfair Display", Georgia, serif; color: var(--ink); letter-spacing: -.025em; margin: 0 0 14px; white-space: normal; overflow-wrap: break-word; }
+#why.klw-luxe .klw-value p { font: 400 clamp(14px, 1.1vw, 16px)/1.7 "DM Sans", Arial, sans-serif; color: var(--muted); margin: 0; max-width: 100%; white-space: normal; }
 
-.klw-luxe .klw-copy {flex:1; min-width:0;padding:19px 22px 22px;}
-.klw-luxe .klw-meta {display:flex;align-items:center;gap:9px;color:var(--brown);font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:9px;}
-.klw-luxe .klw-meta span:first-child {font:400 22px/1 "Playfair Display",Georgia,serif;letter-spacing:0;}
-.klw-luxe .klw-meta i {display:block;background:var(--line);width:19px;height:1px;flex:none;}
-.klw-luxe .klw-value h3 {font:400 clamp(23px,2vw,30px)/1.12 "Playfair Display",Georgia,serif;color:var(--ink);letter-spacing:-.025em;margin:0 0 12px;overflow-wrap:break-word;}
-.klw-luxe .klw-value p {font-size:14px;line-height:1.55;color:var(--muted);margin:0;overflow-wrap:break-word;}
-.klw-luxe .klw-feature h3,.klw-luxe .klw-feature p,.klw-luxe .klw-feature .klw-meta {color:#fff6ec;}
-.klw-luxe .klw-feature .klw-meta i {background:#ffffff60;}
-.klw-luxe .klw-navigation {width:min(calc(100% - 2 * var(--gutter)),660px);margin:0 auto;display:grid;grid-template-columns:1fr;gap:12px;align-items:center;}
-.klw-luxe .klw-track {height:1px;background:var(--line);position:relative;margin-bottom:8px;}
-.klw-luxe .klw-fill {position:absolute;inset:0;width:100%;background:var(--brown);transform-origin:left;transform:scaleX(0);will-change:transform;}
-.klw-luxe .klw-navtext {display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.11em;text-transform:uppercase;}
-.klw-luxe .klw-count {font-weight:700;color:var(--brown);font-variant-numeric:tabular-nums;}
-.klw-luxe .klw-controls {display:grid;grid-template-columns:44px 44px;justify-content:center;align-items:center;gap:8px 12px;}
-.klw-luxe .klw-controls button {font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s;}
-.klw-luxe .klw-controls button:hover:not(:disabled) {background:var(--brown);color:white;}
-.klw-luxe .klw-controls button:disabled {opacity:.35;cursor:default;}
-.klw-luxe .klw-controls svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;}
-.klw-luxe .klw-controls .klw-replay {grid-column:1/-1;grid-row:2;justify-self:center;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--brown);font-size:10px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;padding:4px 0;text-decoration:underline;text-underline-offset:3px;}
-.klw-luxe .klw-controls .klw-replay:hover:not(:disabled) {background:none;color:var(--ink);}
-.klw-luxe button:focus-visible,.klw-luxe .klw-viewport:focus-visible {outline:2px solid var(--brown);outline-offset:-2px;}
-.klw-luxe .klw-closing {text-align:center;padding:clamp(36px,5vw,70px) var(--gutter);border-top:1px solid var(--line);background:#f5f0e9;}
-.klw-luxe .klw-eyebrow {font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);margin:0 0 10px;}
-.klw-luxe .klw-closing h2 {font-size:clamp(27px,3.5vw,42px);max-width:1000px;margin:0 auto 13px;}
-.klw-luxe .klw-signoff {letter-spacing:.23em;font-size:10px;color:var(--muted);text-transform:uppercase;margin:0;line-height:1.8;}
-/* Original reveal layers: card, image wipe and staggered text. */
-.klw-luxe.klw-motion-ready .klw-value:not(.klw-seen) .klw-photo {clip-path:inset(100% 0 0 0);}
-.klw-luxe.klw-motion-ready .klw-value:not(.klw-seen) .klw-copy {visibility:hidden;}
-.klw-luxe.klw-motion-ready .klw-value:not(.klw-seen) {opacity:0;transform:translateY(22px);}
-.klw-luxe.klw-motion-ready .klw-value.klw-seen .klw-copy {visibility:visible;}
-.klw-luxe .klw-motion-line {display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;white-space:normal;}
-.klw-luxe .klw-motion-line>span {display:block;will-change:transform,opacity;}
-/* Desktop: GSAP ScrollTrigger owns the pin and horizontal transform. */
-.klw-luxe.klw-pinned .klw-pin {position:relative;top:auto;height:calc(100svh - var(--klw-nav-height,0px));min-height:0;gap:clamp(8px,2vh,22px);padding:clamp(12px,3vh,32px) 0 16px;}
-.klw-luxe.klw-pinned .klw-viewport {flex:1;display:flex;align-items:flex-start;min-height:0;width:100%;max-width:none;overflow:hidden;scroll-snap-type:none;padding-top:6px;}
-.klw-luxe.klw-pinned .klw-strip {flex:none;width:max-content;will-change:transform;}
-.klw-luxe.klw-pinned .klw-value {flex:0 0 var(--card-width);width:var(--card-width);scroll-snap-align:none;}
-.klw-luxe.klw-pinned .klw-navigation {width:auto; margin:0 var(--gutter);grid-template-columns:1fr auto;column-gap:20px;}
-.klw-luxe.klw-pinned .klw-controls {display:flex;align-items:center;gap:10px;}
-.klw-luxe.klw-pinned .klw-controls button:not(.klw-replay) {width:39px;height:39px;}
-@media (min-width:901px) and (max-height:800px) {
-  .klw-luxe.klw-pinned .klw-head h2 {font-size:clamp(30px,3.2vw,42px);margin-bottom:5px;}
-  .klw-luxe.klw-pinned .klw-copy {padding:15px 19px;}
-  .klw-luxe.klw-pinned .klw-value h3 {font-size:clamp(21px,1.8vw,27px);margin-bottom:8px;}
-  .klw-luxe.klw-pinned .klw-value p {font-size:13px;line-height:1.48;}
-  .klw-luxe.klw-pinned .klw-pin {gap:10px;}
-}
-@media (max-width:900px) {
-  .klw-luxe {--gutter:clamp(16px,5vw,30px);--photo-height:clamp(180px,45vw,300px);--photo-padding:0px;}
-  .klw-luxe .klw-pin {padding:38px 0 30px;gap:18px;}
-  .klw-luxe .klw-head h2 {font-size:clamp(30px,6vw,40px);}
-  .klw-luxe .klw-copy {padding:18px 20px 22px;}
-  .klw-luxe .klw-value h3 {font-size:clamp(23px,5vw,28px);}
-  .klw-luxe .klw-closing {padding:45px 20px;}
-}
-@media (prefers-reduced-motion:reduce) {
-  .klw-luxe *,.klw-luxe *::before,.klw-luxe *::after {transition:none!important;scroll-behavior:auto!important;}
-  .klw-luxe.klw-motion-ready .klw-value:not(.klw-seen),.klw-luxe.klw-motion-ready .klw-value:not(.klw-seen) .klw-copy,.klw-luxe.klw-motion-ready .klw-value:not(.klw-seen) .klw-photo {opacity:1;transform:none;visibility:visible;clip-path:none;}
-  .klw-luxe .klw-photo img {translate:none!important;transform:none!important;}
-}
+/* GSAP: stack complete two-column layouts in the same grid cell.
+   All five slides reserve their natural height, including the longest text. */
+#why.klw-luxe.klw-diagonal .klw-viewport { overflow: hidden; scroll-snap-type: none; }
+#why.klw-luxe.klw-diagonal .klw-strip { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
+#why.klw-luxe.klw-diagonal .klw-value { grid-area: 1 / 1; align-self: stretch; scroll-snap-align: none; }
+#why.klw-luxe.klw-diagonal .klw-photo, #why.klw-luxe.klw-diagonal .klw-copy { will-change: transform, opacity; backface-visibility: hidden; }
+#why.klw-luxe.klw-diagonal .klw-value:not(:first-child) .klw-photo,
+#why.klw-luxe.klw-diagonal .klw-value:not(:first-child) .klw-copy { opacity: 0; visibility: hidden; }
 
-.klw-luxe .klw-controls .klw-replay[hidden] {display:none;}
+/* Navigation */
+#why.klw-luxe .klw-navigation { width: min(calc(100% - 2 * var(--gutter)), 1440px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; }
+#why.klw-luxe .klw-track { position: relative; height: 2px; background: var(--line); margin-bottom: 8px; }
+#why.klw-luxe .klw-fill { position: absolute; inset: 0; background: var(--brown); transform-origin: left; transition: transform .25s ease; }
+#why.klw-luxe .klw-navtext { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+#why.klw-luxe .klw-count { font-weight: 700; color: var(--brown); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#why.klw-luxe .klw-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#why.klw-luxe .klw-controls button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--brown); border-radius: 50%; background: transparent; color: var(--brown); font: inherit; cursor: pointer; }
+#why.klw-luxe .klw-controls button:hover:not(:disabled) { background: var(--brown); color: white; }
+#why.klw-luxe .klw-controls button:disabled { opacity: .35; cursor: default; }
+#why.klw-luxe .klw-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#why.klw-luxe .klw-controls .klw-replay { width: auto; height: auto; border: 0; border-radius: 0; padding: 6px 0; background: none; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#why.klw-luxe .klw-controls .klw-replay:hover { color: var(--ink); background: none; }
+#why.klw-luxe button:focus-visible, #why.klw-luxe .klw-viewport:focus-visible { outline: 2px solid var(--brown); outline-offset: -2px; }
 
-/* Touch dragging only in carousel mode; vertical gestures and pinch zoom stay native. */
-.klw-luxe:not(.klw-pinned) .klw-viewport.klw-touch-ready {
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
-  scroll-behavior: auto;
-}
-.klw-luxe:not(.klw-pinned) .klw-viewport.klw-dragging {
-  scroll-snap-type: none;
-  scroll-behavior: auto !important;
-  cursor: grabbing;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.klw-luxe:not(.klw-pinned) .klw-photo img {
-  -webkit-user-drag: none;
-  user-select: none;
-}
-/* Preserve the right-hand inset at the final carousel position. */
-.klw-luxe:not(.klw-pinned) .klw-strip::after {
-  content: "";
-  flex: 0 0 max(0px, calc(var(--gutter) - clamp(16px,2vw,32px)));
-  pointer-events: none;
-}
+/* Original closing section */
+#why.klw-luxe .klw-closing { text-align: center; padding: clamp(36px, 5vw, 70px) var(--gutter); border-top: 1px solid var(--line); background: #f5f0e9; }
+#why.klw-luxe .klw-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--brown); margin: 0 0 10px; }
+#why.klw-luxe .klw-closing h2 { font-size: clamp(27px, 3.5vw, 42px); max-width: 1000px; margin: 0 auto 13px; }
+#why.klw-luxe .klw-signoff { letter-spacing: .23em; font-size: 10px; color: var(--muted); text-transform: uppercase; margin: 0; line-height: 1.8; }
 
-/* Responsive motion stage. Keep the existing image fit and equal card heights. */
-#why.klw-luxe.klw-pinned .klw-pin { min-height:0; }
-#why.klw-luxe.klw-pinned .klw-viewport { flex:1 1 0; }
-#why.klw-luxe.klw-pinned .klw-strip { align-items:stretch; }
-#why.klw-luxe.klw-compact {
-  --card-width: clamp(350px, 34vw, 460px);
-  --photo-height: clamp(90px, 19svh, 190px);
+/* Responsive layout */
+@media (min-width: 961px) and (max-height: 800px) {
+  #why.klw-luxe { --photo-height: clamp(210px, 39vh, 320px); }
+  #why.klw-luxe .klw-pin { padding: 16px 0 18px; gap: 14px; }
+  #why.klw-luxe .klw-head h2 { font-size: clamp(30px, 3.2vw, 42px); margin-bottom: 6px; }
+  #why.klw-luxe .klw-value h3 { font-size: clamp(23px, 2.2vw, 30px); margin-bottom: 10px; }
+  #why.klw-luxe .klw-value p { font-size: 14px; line-height: 1.6; }
 }
-#why.klw-luxe.klw-compact .klw-pin { padding:6px 0 8px; gap:6px; }
-#why.klw-luxe.klw-compact .klw-head h2 { font-size:clamp(27px,3vw,38px); margin-bottom:3px; }
-#why.klw-luxe.klw-compact .klw-copy { padding:10px 16px 12px; }
-#why.klw-luxe.klw-compact .klw-value h3 { font-size:clamp(20px,1.8vw,25px); margin-bottom:7px; }
-#why.klw-luxe.klw-compact .klw-value p { font-size:13px; line-height:1.4; }
-#why.klw-luxe.klw-compact .klw-meta { margin-bottom:6px; }
-@media (min-width: 901px) {
-  #why.klw-luxe:not(.klw-pinned) .klw-viewport {
-    width: min(
-      100%,
-      calc(var(--card-width) + 2 * var(--gutter))
-    );
-  }
+@media (max-width: 960px) {
+  #why.klw-luxe { --gutter: clamp(16px, 5vw, 30px); --photo-height: clamp(190px, 48vw, 340px); }
+  #why.klw-luxe .klw-pin { padding: 36px 0 26px; gap: 18px; }
+  #why.klw-luxe .klw-head h2 { font-size: clamp(30px, 6vw, 40px); }
+  #why.klw-luxe .klw-viewport, #why.klw-luxe .klw-navigation { max-width: 700px; }
+  #why.klw-luxe .klw-value { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--photo-height) auto; align-items: start; gap: 18px; padding: 0 1px 12px; }
+  #why.klw-luxe .klw-photo { grid-column: 1; grid-row: 1; }
+  #why.klw-luxe .klw-copy { grid-column: 1; grid-row: 2; align-self: start; padding: 0 2px; }
+  #why.klw-luxe .klw-value h3 { font-size: clamp(23px, 4vw, 30px); }
+  #why.klw-luxe .klw-value p { font-size: 14px; line-height: 1.65; }
+  #why.klw-luxe .klw-navigation { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #why.klw-luxe *, #why.klw-luxe *::before, #why.klw-luxe *::after { transition: none !important; scroll-behavior: auto !important; }
 }
